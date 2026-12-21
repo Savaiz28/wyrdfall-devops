@@ -1,0 +1,13 @@
+/Binaries/
+/Intermediate/
+/Saved/
+/DerivedDataCache/
+/Plugins/**/Binaries/
+/Plugins/**/Intermediate/
+/Content/Developers/
+/Content/Collections/
+/Content/_to_delete/
+.vs/
+*.sln
+*.slnx
+/Packaged/

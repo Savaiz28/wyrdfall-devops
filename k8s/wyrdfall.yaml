@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wyrdfall-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: wyrdfall-web}
+  template:
+    metadata:
+      labels: {app: wyrdfall-web}
+    spec:
+      containers:
+        - name: web
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8080}}
+          livenessProbe: {httpGet: {path: /healthz, port: 8080}, initialDelaySeconds: 5}
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wyrdfall-web
+spec:
+  selector: {app: wyrdfall-web}
+  ports: [{port: 80, targetPort: 8080}]
