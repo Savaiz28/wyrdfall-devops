@@ -11,3 +11,5 @@ RUN curl -fsSLo /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERS
  && echo "$(curl -fsSL https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256)  /usr/local/bin/kubectl" | sha256sum -c - \
  && chmod +x /usr/local/bin/kubectl
 RUN jenkins-plugin-cli --plugins workflow-aggregator git timestamper pipeline-stage-view
+# Create the pipeline job automatically on first start.
+COPY wyrdfall-job.xml /usr/share/jenkins/ref/jobs/wyrdfall/config.xml

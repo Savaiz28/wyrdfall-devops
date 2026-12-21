@@ -8,9 +8,8 @@ The game is packaged manually on Windows. Docker and Kubernetes host its downloa
 2. Upload the packaged game zip (under 2 GB per file) as Release `v1.0.0`.
 3. Open the repo in a 4-core Codespace and run `./scripts/start.sh`.
 4. Open port 8080 and enter the printed password. Choose "Select plugins to install", then "None", because the plugins are already included. Create an admin user.
-5. New Item -> `wyrdfall` -> Pipeline -> Pipeline script from SCM -> Git. Enter the repo URL, branch `*/main`, script path `Jenkinsfile`.
-   For a private repo, add a read-only GitHub token as a credential in Jenkins.
-6. Press Build Now once. This also turns on the two-minute GitHub check.
+5. The `wyrdfall` pipeline job already exists and checks GitHub every two minutes.
+6. Press Build Now if it has not run yet.
 7. Run `./scripts/open-site.sh` and open port 9090.
 
 ## Demo an update
